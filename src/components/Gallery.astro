@@ -4,9 +4,10 @@ import '../../public/lib/swiper.min.css';
 
 import GalleryCard from './GalleryCard.astro';
 import Subtitle from './Subtitle.astro';
-import { init } from '@utils/i18n/get-locale.js';
+import { getLocale, init } from '@utils/i18n/get-locale.js';
 
-const { t, lang } = init(Astro.url);
+const { t } = init(Astro.url);
+const lang = getLocale(Astro.url);
 const {
   people = [],
   showTitle = true,   

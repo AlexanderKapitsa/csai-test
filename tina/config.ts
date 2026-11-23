@@ -379,10 +379,13 @@ export default defineConfig({
                 type: 'reference',
                 name: 'teacher',
                 label: 'Викладач',
+                description:
+                  'Оберіть сторінку викладача тією ж мовою, що й сторінка кафедри.',
                 collections: ['teachers'],
                 required: true,
                 ui: {
-                  optionComponent: (props: any) => props?.name || props?.title,
+                  optionComponent: (props: any, sys) =>
+                    `${props?.name || props?.title || sys.filename} (${sys.path})`,
                 },
               },
               {
@@ -397,6 +400,20 @@ export default defineConfig({
                 type: 'boolean',
                 name: 'isPublished',
                 label: 'Опубліковано на сторінці кафедри',
+              },
+              {
+                name: 'position',
+                label: 'Посада',
+                description:
+                  'Приклад: "Доцент", "Аспірант", "Завідуючий кафедри"',
+                type: 'string',
+                required: true,
+              },
+              {
+                name: 'name',
+                label: 'ПІБ',
+                type: 'string',
+                required: true,
               },
             ],
             ui: {
@@ -2132,6 +2149,7 @@ export default defineConfig({
         format: 'mdx',
         match: { include: '**/*' },
         fields: [
+          ...basicMetadata,
           {
             name: 'isPublished',
             label: 'Опубліковано',
