@@ -31,7 +31,9 @@
     "aboutNNI": "About ESI",
     "admissions": "Procedure for admission",
     "facultyCouncil": "Academic Council",
-    "electiveComponents": "Elective Components"
+    "electiveComponents": "Elective Components",
+    "science": "Science",
+    "projects": "Projects"
   },
   "contacts": {
     "contacts": "Contacts",
@@ -109,8 +111,7 @@
       "culture": "Culture",
       "science": "Science",
       "international": "International Activities",
-      "achievements": "Achievements",
-      "projects": "Projects"
+      "achievements": "Achievements"
     }
   },
   "postFooter": {
@@ -328,5 +329,18 @@
     "googleScholar": "Google Scholar",
     "researchGate": "ResearchGate",
     "linkedIn": "LinkedIn"
+  },
+  "projects": {
+    "generalInfo": "General Information",
+    "number": "Project Number",
+    "call": "Call",
+    "announcement": "Announcement & News",
+    "newsArticleLink": "Project News Article",
+    "principalInvestigator": "Principal Investigator",
+    "piProfiles": "Profiles",
+    "aimsAndScope": "Aims and Research Scope",
+    "publicationsAndResults": "Publications and Research Results",
+    "viewPublication": "View Publication",
+    "noProjects": "No projects available yet"
   }
 }

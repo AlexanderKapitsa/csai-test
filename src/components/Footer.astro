@@ -20,6 +20,9 @@ const departments =
 const admissionSection =
   list.find((section) => section.title === t('admissions.admissions'))
     ?.sublist || [];
+const scienceSection =
+  list.find((section) => section.title === t('titles.science'))
+    ?.sublist || [];
 
 // Сторінка НЕ доступна за замовчуванням. Показуємо лише якщо в .env явно вказано 'true'
 const showElectives = 
@@ -32,7 +35,7 @@ const showElectives =
   <div
     class="container flex flex-col gap-8 md:gap-14 lap:gap-24 text-secondary-400-dark dark:text-primary-dark py-24 lap:pb-36 md:py-24 lap:py-36 px-6 md:px-12 lap:px-28 text-base md:text-lg lap:text-xl lg:text-2xl"
   >
-  <div class="flex flex-col  gap-6 lap:flex-row  justify-between">
+    <div class="flex flex-col gap-6 lap:flex-row justify-between">
       {
         (emails || socialLinks) && (
           <div class="flex flex-col gap-4 lap:gap-6">
@@ -66,7 +69,7 @@ const showElectives =
                 </span>
                 <a
                   href={`mailto:${link}`}
-                  class="text-secondary-400-dark dark:text-primary-dark hover:underline  md:text-lg lap:text-xl lg:text-2xl text-base"
+                  class="text-secondary-400-dark dark:text-primary-dark hover:underline md:text-lg lap:text-xl lg:text-2xl text-base"
                 >
                   {link}
                 </a>
@@ -101,7 +104,7 @@ const showElectives =
 
             <div id="nni-list" class="hidden lg:hidden">
               <ul
-                class="relative text-base lg:absolute lg:left-[-335px] lg:top-[1px] lg:text-xl lg:w-[300px]  flex text-center justify-center gap-2 lg:gap-6 flex-col lg:border-[4px] lg:border-r lg:rounded-[40px] dark:border-primary-dark lg:border-primary-light dark:text-background-light text-primary-light border-y-2 border-secondary-400-dark py-2"
+                class="relative text-base lg:absolute lg:left-[-335px] lg:top-[1px] lg:text-xl lg:w-[300px] flex text-center justify-center gap-2 lg:gap-6 flex-col lg:border-[4px] lg:border-r lg:rounded-[40px] dark:border-primary-dark lg:border-primary-light dark:text-background-light text-primary-light border-y-2 border-secondary-400-dark py-2"
               >
                 <span class="absolute -top-[1px] -left-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
                 <span class="absolute -top-[1px] -right-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
@@ -132,14 +135,15 @@ const showElectives =
                     {t('admissions.epPublicDiscussion')}
                   </a>
                 </li>
-                  <a
-              href=`/${locale}/contacts`
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a
+              href={`/${locale}/contacts`}
               class="p-2 select-none hover:underline"
               >{t('contacts.contacts')}</a
             >
-          </li>
-              </ul>
-            </div>
           </li>
           <li>
             <div
@@ -192,7 +196,49 @@ const showElectives =
             </div>
           </li>
           <li>
-            <a href=`/news/${locale}/1` class="p-2 select-none hover:underline"
+            <div
+              id="science-link"
+              class="lg:hover:underline cursor-pointer flex flex-row items-center gap-1"
+            >
+              <p class="p-2 select-none hover:brightness-110">
+                {t('titles.science')}
+              </p>
+              <span class="rounded-full dark:bg-background-light">
+                <Icon
+                  name="arrow-right"
+                  class="text-secondary-400-dark size-4 lg:size-8 dark:text-background-dark lg:rotate-180 rotate-90 dark:border-primary-dark border rounded-full"
+                />
+              </span>
+            </div>
+            <span
+              id="SciLine"
+              class="lg:absolute lg:h-px lg:w-[230px] lg:dark:bg-primary-dark lg:bg-primary-light lg:left-[-34px] hidden lg:hidden"
+            ></span>
+            <div id="science-list" class="hidden lg:hidden">
+              <ul
+                class="relative text-base lg:absolute lg:left-[-274px] lg:top-[230px] lg:text-xl lg:w-[240px] flex text-center justify-center gap-2 lg:gap-4 flex-col lg:border-[3px] lg:border-r lg:rounded-[40px] dark:border-primary-dark py-3 border-y-2 border-secondary-400-dark dark:text-background-light text-primary-light border-primary-light lg:border-primary-light"
+              >
+                <span class="absolute -top-[1px] -left-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
+                <span class="absolute -top-[1px] -right-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
+                <span class="absolute -bottom-[1px] -left-1 size-2 translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
+                <span class="absolute -bottom-[1px] -right-1 size-2 translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
+                {
+                  scienceSection.map((sublink) => (
+                    <li>
+                      <a
+                        class="hover:underline lg:text-lg leading-5 select-none"
+                        href={sublink.href}
+                      >
+                        {sublink.title}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href={`/news/${locale}/1`} class="p-2 select-none hover:underline"
               >{t('news.news')}</a
             >
           </li>
@@ -218,7 +264,7 @@ const showElectives =
             ></span>
 
             <div id="student-list" class="hidden lg:hidden">
-              <ul class="relative text-base lg:absolute lg:left-[-274px] lg:top-[225px] lg:text-xl lg:w-[240px] lg:h-auto flex text-center justify-center gap-3 lg:gap-4 flex-col lg:border-[3px] lg:border-r lg:rounded-[40px] dark:border-primary-dark border-y-2 border-secondary-400-dark dark:text-background-light text-primary-light border-primary-light lg:border-primary-light lg:py-5 py-3">
+              <ul class="relative text-base lg:absolute lg:left-[-274px] lg:top-[355px] lg:text-xl lg:w-[240px] lg:h-auto flex text-center justify-center gap-3 lg:gap-4 flex-col lg:border-[3px] lg:border-r lg:rounded-[40px] dark:border-primary-dark border-y-2 border-secondary-400-dark dark:text-background-light text-primary-light border-primary-light lg:border-primary-light lg:py-5 py-3">
                 <span class="absolute -top-[1px] -left-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
                 <span class="absolute -top-[1px] -right-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
                 <span class="absolute -bottom-[1px] -left-1 size-2 translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"></span>
@@ -233,12 +279,14 @@ const showElectives =
                   </a>
                 </li>
                 {showElectives && (
-                  <a 
-                    href={`/elective-components/${locale}`} 
-                    class="hover:underline lg:text-lg leading-5 select-none"
-                  >
-                    {t('titles.electiveComponents')}
-                  </a>
+                  <li>
+                    <a
+                      href={`/elective-components/${locale}`}
+                      class="hover:underline lg:text-lg leading-5 select-none"
+                    >
+                      {t('titles.electiveComponents')}
+                    </a>
+                  </li>
                 )}
               </ul>
             </div>
@@ -265,7 +313,7 @@ const showElectives =
             ></span>
             <div id="admission-list" class="hidden lg:hidden">
               <ul
-                class="relative text-base lg:absolute lg:left-[-274px] lg:top-[150px] lg:text-xl lg:w-[240px] lg:h-[220px] flex text-center justify-center gap-2 lg:gap-6 flex-col lg:border-[4px] lg:border-r lg:rounded-[40px] dark:border-primary-dark py-3 border-y-2 border-secondary-400-dark dark:text-background-light text-primary-light border-primary-light lg:border-primary-light"
+                class="relative text-base lg:absolute lg:left-[-272px] lg:top-[280px] lg:text-xl lg:w-[240px] lg:h-[220px] flex text-center justify-center gap-2 lg:gap-6 flex-col lg:border-[4px] lg:border-r lg:rounded-[40px] dark:border-primary-dark py-3 border-y-2 border-secondary-400-dark dark:text-background-light text-primary-light border-primary-light lg:border-primary-light"
               >
                 <span
                   class="absolute -top-[1px] -left-1 size-2 -translate-y-1/2 rounded-full bg-secondary-300-dark dark:bg-primary-dark lg:hidden"
@@ -291,12 +339,9 @@ const showElectives =
                     </li>
                   ))
                 }
-
               </ul>
             </div>
           </li>
-          <li>
-          
         </ul>
       </nav>
     </div>
@@ -321,19 +366,29 @@ const showElectives =
   const StudentLink = document.getElementById('student-link');
   const StudentLine = document.getElementById('SLine');
 
+  const ScienceList = document.getElementById('science-list');
+  const ScienceLink = document.getElementById('science-link');
+  const ScienceLine = document.getElementById('SciLine');
+
   function viewDList() {
-    if (DepartmentList && AdmissionList && DepartmentLine && AdmissionLine && NNIList && NNILine && StudentList && StudentLine) {
+    if (DepartmentList && AdmissionList && DepartmentLine && AdmissionLine && NNIList && NNILine && StudentList && StudentLine && ScienceList && ScienceLine) {
       if (!StudentList.classList.contains('lg:hidden')) {
-      StudentList.classList.add('lg:hidden');
-      StudentList.classList.remove('lg:block');
-      StudentLine.classList.add('lg:hidden');
-      StudentLine.classList.remove('lg:block');
-    }
+        StudentList.classList.add('lg:hidden');
+        StudentList.classList.remove('lg:block');
+        StudentLine.classList.add('lg:hidden');
+        StudentLine.classList.remove('lg:block');
+      }
       if (!NNIList.classList.contains('lg:hidden')) {
-      NNIList.classList.add('lg:hidden');
-      NNIList.classList.remove('lg:block');
-      NNILine.classList.add('lg:hidden');
-      NNILine.classList.remove('lg:block');
+        NNIList.classList.add('lg:hidden');
+        NNIList.classList.remove('lg:block');
+        NNILine.classList.add('lg:hidden');
+        NNILine.classList.remove('lg:block');
+      }
+      if (!ScienceList.classList.contains('lg:hidden')) {
+        ScienceList.classList.add('lg:hidden');
+        ScienceList.classList.remove('lg:block');
+        ScienceLine.classList.add('lg:hidden');
+        ScienceLine.classList.remove('lg:block');
       }
       if (
         !AdmissionList.classList.contains('lg:hidden') &&
@@ -360,18 +415,24 @@ const showElectives =
   }
 
   function viewAList() {
-    if (DepartmentList && AdmissionList && DepartmentLine && AdmissionLine && NNIList && NNILine && StudentList && StudentLine) {
+    if (DepartmentList && AdmissionList && DepartmentLine && AdmissionLine && NNIList && NNILine && StudentList && StudentLine && ScienceList && ScienceLine) {
       if (!StudentList.classList.contains('lg:hidden')) {
-      StudentList.classList.add('lg:hidden');
-      StudentList.classList.remove('lg:block');
-      StudentLine.classList.add('lg:hidden');
-      StudentLine.classList.remove('lg:block');
-    }
+        StudentList.classList.add('lg:hidden');
+        StudentList.classList.remove('lg:block');
+        StudentLine.classList.add('lg:hidden');
+        StudentLine.classList.remove('lg:block');
+      }
       if (!NNIList.classList.contains('lg:hidden')) {
-      NNIList.classList.add('lg:hidden');
-      NNIList.classList.remove('lg:block');
-      NNILine.classList.add('lg:hidden');
-      NNILine.classList.remove('lg:block');
+        NNIList.classList.add('lg:hidden');
+        NNIList.classList.remove('lg:block');
+        NNILine.classList.add('lg:hidden');
+        NNILine.classList.remove('lg:block');
+      }
+      if (!ScienceList.classList.contains('lg:hidden')) {
+        ScienceList.classList.add('lg:hidden');
+        ScienceList.classList.remove('lg:block');
+        ScienceLine.classList.add('lg:hidden');
+        ScienceLine.classList.remove('lg:block');
       }
       if (
         AdmissionList.classList.contains('lg:hidden') &&
@@ -398,13 +459,19 @@ const showElectives =
   }
 
   function viewNNIList() {
-    if (DepartmentList && AdmissionList && DepartmentLine && AdmissionLine && NNIList && NNILine && StudentList && StudentLine) {
+    if (DepartmentList && AdmissionList && DepartmentLine && AdmissionLine && NNIList && NNILine && StudentList && StudentLine && ScienceList && ScienceLine) {
       if (!StudentList.classList.contains('lg:hidden')) {
-      StudentList.classList.add('lg:hidden');
-      StudentList.classList.remove('lg:block');
-      StudentLine.classList.add('lg:hidden');
-      StudentLine.classList.remove('lg:block');
-    }
+        StudentList.classList.add('lg:hidden');
+        StudentList.classList.remove('lg:block');
+        StudentLine.classList.add('lg:hidden');
+        StudentLine.classList.remove('lg:block');
+      }
+      if (!ScienceList.classList.contains('lg:hidden')) {
+        ScienceList.classList.add('lg:hidden');
+        ScienceList.classList.remove('lg:block');
+        ScienceLine.classList.add('lg:hidden');
+        ScienceLine.classList.remove('lg:block');
+      }
       if (
         !DepartmentList.classList.contains('lg:hidden') &&
         NNIList.classList.contains('lg:hidden')
@@ -442,58 +509,114 @@ const showElectives =
     }
   }
 
- function viewStudentList() {
-  if (DepartmentList && AdmissionList && NNIList && StudentList && DepartmentLine && AdmissionLine && NNILine && StudentLine) {
-    if (
-      !DepartmentList.classList.contains('lg:hidden') &&
-      StudentList.classList.contains('lg:hidden')
-    ) {
-      StudentList.classList.toggle('lg:block');
-      StudentList.classList.toggle('lg:hidden');
-      StudentLine.classList.toggle('lg:block');
-      StudentLine.classList.toggle('lg:hidden');
+  function viewStudentList() {
+    if (DepartmentList && AdmissionList && NNIList && StudentList && DepartmentLine && AdmissionLine && NNILine && StudentLine && ScienceList && ScienceLine) {
+      if (!ScienceList.classList.contains('lg:hidden')) {
+        ScienceList.classList.add('lg:hidden');
+        ScienceList.classList.remove('lg:block');
+        ScienceLine.classList.add('lg:hidden');
+        ScienceLine.classList.remove('lg:block');
+      }
+      if (
+        !DepartmentList.classList.contains('lg:hidden') &&
+        StudentList.classList.contains('lg:hidden')
+      ) {
+        StudentList.classList.toggle('lg:block');
+        StudentList.classList.toggle('lg:hidden');
+        StudentLine.classList.toggle('lg:block');
+        StudentLine.classList.toggle('lg:hidden');
 
-      DepartmentLine.classList.toggle('lg:hidden');
-      DepartmentLine.classList.toggle('lg:block');
-      DepartmentList.classList.toggle('lg:hidden');
-      DepartmentList.classList.toggle('lg:block');
-    } else if (
-      !AdmissionList.classList.contains('lg:hidden') &&
-      StudentList.classList.contains('lg:hidden')
-    ) {
-      StudentList.classList.toggle('lg:block');
-      StudentList.classList.toggle('lg:hidden');
-      StudentLine.classList.toggle('lg:block');
-      StudentLine.classList.toggle('lg:hidden');
+        DepartmentLine.classList.toggle('lg:hidden');
+        DepartmentLine.classList.toggle('lg:block');
+        DepartmentList.classList.toggle('lg:hidden');
+        DepartmentList.classList.toggle('lg:block');
+      } else if (
+        !AdmissionList.classList.contains('lg:hidden') &&
+        StudentList.classList.contains('lg:hidden')
+      ) {
+        StudentList.classList.toggle('lg:block');
+        StudentList.classList.toggle('lg:hidden');
+        StudentLine.classList.toggle('lg:block');
+        StudentLine.classList.toggle('lg:hidden');
 
-      AdmissionLine.classList.toggle('lg:hidden');
-      AdmissionLine.classList.toggle('lg:block');
-      AdmissionList.classList.toggle('lg:hidden');
-      AdmissionList.classList.toggle('lg:block');
-    } else if (
-      !NNIList.classList.contains('lg:hidden') &&
-      StudentList.classList.contains('lg:hidden')
-    ) {
-      StudentList.classList.toggle('lg:block');
-      StudentList.classList.toggle('lg:hidden');
-      StudentLine.classList.toggle('lg:block');
-      StudentLine.classList.toggle('lg:hidden');
+        AdmissionLine.classList.toggle('lg:hidden');
+        AdmissionLine.classList.toggle('lg:block');
+        AdmissionList.classList.toggle('lg:hidden');
+        AdmissionList.classList.toggle('lg:block');
+      } else if (
+        !NNIList.classList.contains('lg:hidden') &&
+        StudentList.classList.contains('lg:hidden')
+      ) {
+        StudentList.classList.toggle('lg:block');
+        StudentList.classList.toggle('lg:hidden');
+        StudentLine.classList.toggle('lg:block');
+        StudentLine.classList.toggle('lg:hidden');
 
-      NNILine.classList.toggle('lg:hidden');
-      NNILine.classList.toggle('lg:block');
-      NNIList.classList.toggle('lg:hidden');
-      NNIList.classList.toggle('lg:block');
+        NNILine.classList.toggle('lg:hidden');
+        NNILine.classList.toggle('lg:block');
+        NNIList.classList.toggle('lg:hidden');
+        NNIList.classList.toggle('lg:block');
+      } else {
+        StudentList.classList.toggle('lg:block');
+        StudentList.classList.toggle('lg:hidden');
+        StudentLine.classList.toggle('lg:block');
+        StudentLine.classList.toggle('lg:hidden');
+      }
     } else {
-      StudentList.classList.toggle('lg:block');
-      StudentList.classList.toggle('lg:hidden');
-      StudentLine.classList.toggle('lg:block');
-      StudentLine.classList.toggle('lg:hidden');
+      console.error('StudentList element not found.');
     }
-  } else {
-    console.error('StudentList element not found.');
   }
-}
 
+  function viewScienceList() {
+    if (DepartmentList && AdmissionList && NNIList && StudentList && DepartmentLine && AdmissionLine && NNILine && StudentLine && ScienceList && ScienceLine) {
+      if (!StudentList.classList.contains('lg:hidden')) {
+        StudentList.classList.add('lg:hidden');
+        StudentList.classList.remove('lg:block');
+        StudentLine.classList.add('lg:hidden');
+        StudentLine.classList.remove('lg:block');
+      }
+      if (!NNIList.classList.contains('lg:hidden')) {
+        NNIList.classList.add('lg:hidden');
+        NNIList.classList.remove('lg:block');
+        NNILine.classList.add('lg:hidden');
+        NNILine.classList.remove('lg:block');
+      }
+      if (
+        !DepartmentList.classList.contains('lg:hidden') &&
+        ScienceList.classList.contains('lg:hidden')
+      ) {
+        ScienceList.classList.toggle('lg:block');
+        ScienceList.classList.toggle('lg:hidden');
+        ScienceLine.classList.toggle('lg:block');
+        ScienceLine.classList.toggle('lg:hidden');
+
+        DepartmentLine.classList.toggle('lg:hidden');
+        DepartmentLine.classList.toggle('lg:block');
+        DepartmentList.classList.toggle('lg:hidden');
+        DepartmentList.classList.toggle('lg:block');
+      } else if (
+        !AdmissionList.classList.contains('lg:hidden') &&
+        ScienceList.classList.contains('lg:hidden')
+      ) {
+        ScienceList.classList.toggle('lg:block');
+        ScienceList.classList.toggle('lg:hidden');
+        ScienceLine.classList.toggle('lg:block');
+        ScienceLine.classList.toggle('lg:hidden');
+
+        AdmissionLine.classList.toggle('lg:hidden');
+        AdmissionLine.classList.toggle('lg:block');
+        AdmissionList.classList.toggle('lg:hidden');
+        AdmissionList.classList.toggle('lg:block');
+      } else {
+        ScienceList.classList.toggle('lg:block');
+        ScienceList.classList.toggle('lg:hidden');
+        ScienceLine.classList.toggle('lg:block');
+        ScienceLine.classList.toggle('lg:hidden');
+      }
+    } else {
+      console.error('ScienceList element not found.');
+    }
+  }
 
   function toggleVisibility(link, list) {
     link.addEventListener('click', () => {
@@ -503,18 +626,19 @@ const showElectives =
     });
   }
 
-if (DepartmentLink && AdmissionLink && NNILink && StudentLink) {
-  DepartmentLink.addEventListener('click', viewDList);
-  AdmissionLink.addEventListener('click', viewAList);
-  NNILink.addEventListener('click', viewNNIList);
-  StudentLink.addEventListener('click', viewStudentList); 
+  if (DepartmentLink && AdmissionLink && NNILink && StudentLink && ScienceLink) {
+    DepartmentLink.addEventListener('click', viewDList);
+    AdmissionLink.addEventListener('click', viewAList);
+    NNILink.addEventListener('click', viewNNIList);
+    StudentLink.addEventListener('click', viewStudentList); 
+    ScienceLink.addEventListener('click', viewScienceList);
 
-  toggleVisibility(DepartmentLink, DepartmentList);
-  toggleVisibility(AdmissionLink, AdmissionList);
-  toggleVisibility(NNILink, NNIList);
-  toggleVisibility(StudentLink, StudentList); 
-} else {
-  console.error('One or more footer links not found.');
-}
-
+    toggleVisibility(DepartmentLink, DepartmentList);
+    toggleVisibility(AdmissionLink, AdmissionList);
+    toggleVisibility(NNILink, NNIList);
+    toggleVisibility(StudentLink, StudentList); 
+    toggleVisibility(ScienceLink, ScienceList);
+  } else {
+    console.error('One or more footer links not found.');
+  }
 </script>

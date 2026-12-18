@@ -24,9 +24,5 @@ export function getNewsCategories(locale: string, t: (key: string) => string) {
       title: `${t('news.categories.achievements')}`,
       baseUrl: `/news/${locale}/achievements`,
     },
-    {
-      title: `${t('news.categories.projects')}`,
-      baseUrl: `/news/${locale}/projects`,
-    },
   ];
 }

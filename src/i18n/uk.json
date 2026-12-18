@@ -31,7 +31,9 @@
     "aboutNNI": "Про ННІ",
     "admissions": "Шлях до вступу",
     "facultyCouncil": "Вчена рада",
-    "electiveComponents": "Вибіркові компоненти"
+    "electiveComponents": "Вибіркові компоненти",
+    "science": "Наука",
+    "projects": "Проєкти"
   },
   "contacts": {
     "contacts": "Контакти",
@@ -109,8 +111,7 @@
       "culture": "Культура",
       "science": "Наука",
       "international": "Міжнародна діяльність",
-      "achievements": "Досягнення",
-      "projects": "Проєкти"
+      "achievements": "Досягнення"
     }
   },
   "postFooter": {
@@ -328,5 +329,18 @@
     "googleScholar": "Google Scholar",
     "researchGate": "ResearchGate",
     "linkedIn": "LinkedIn"
+  },
+  "projects": {
+    "generalInfo": "Загальні відомості",
+    "number": "Номер проєкту",
+    "call": "Конкурс",
+    "announcement": "Анонс та новина",
+    "newsArticleLink": "Новина про проєкт",
+    "principalInvestigator": "Науковий керівник",
+    "piProfiles": "Профілі",
+    "aimsAndScope": "Мета та напрями досліджень",
+    "publicationsAndResults": "Публікації та результати",
+    "viewPublication": "Переглянути публікацію",
+    "noProjects": "Наразі проєктів немає"
   }
 }

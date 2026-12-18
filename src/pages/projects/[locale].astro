@@ -1,0 +1,68 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import BasicPageHeader from '../../components/Shared/BasicPageHeader.astro';
+import BasicMobilePageHeader from '../../components/Shared/BasicMobilePageHeader.astro';
+import EventCard from '../../components/EventCard.astro';
+import { init, getLocale } from '../../utils/i18n/get-locale.js';
+import { sortNewsByDate } from '@utils/i18n/sortNews';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'uk' } }, { params: { locale: 'en' } }];
+}
+
+const locale = getLocale(Astro.url); 
+const { t } = init(Astro.url);
+
+const allProjects = await Astro.glob('./**/*.mdx');
+const projectsPages = allProjects.filter((f) =>
+  f.file.includes(`/${locale}/`)
+);
+
+const sortedProjects = sortNewsByDate([...projectsPages]);
+
+const projectCardThemes = [
+  'text-background-dark bg-secondary-400-light dark:bg-primary-dark',
+  'text-background-light dark:text-background-dark bg-secondary-300-dark dark:bg-primary-dark',
+  'text-background-light dark:text-background-dark bg-secondary-700-dark dark:bg-primary-dark',
+  'text-background-light dark:text-background-dark bg-secondary-400-dark dark:bg-primary-dark',
+];
+---
+
+<MainLayout pageTitle={t('titles.projects')}>
+  <div class="w-full py-4 md:py-6" data-pagefind-body>
+    <BasicPageHeader title={t('titles.projects')} />
+    <BasicMobilePageHeader title={t('titles.projects')} />
+
+    {sortedProjects.length > 0 ? (
+      <div class="mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-3 lap:grid-cols-3 gap-6 sm:gap-8 md:gap-12 xl:gap-6 justify-items-center">
+        {sortedProjects.map(({ frontmatter, url }, index) => {
+          const eventCardThemesIndex =
+            index % 4 === 0 && sortedProjects.length === index + 1
+              ? (index + 1) % 4
+              : index % 4;
+
+          const cardTitle = frontmatter.projectNumber 
+            ? `[${frontmatter.projectNumber}] ${frontmatter.title}`
+            : frontmatter.title;
+
+          return (
+            <a 
+              href={url} 
+              class="block h-full transition-transform hover:-translate-y-1 hover:scale-[1.02] duration-200"
+            >
+              <EventCard
+                pictureSrc={frontmatter.src}
+                text={cardTitle}
+                additionalClasses={projectCardThemes[eventCardThemesIndex]}
+              />
+            </a>
+          );
+        })}
+      </div>
+    ) : (
+      <p class="mt-8 text-center text-lg opacity-80">
+        {t('projects.noProjects') || 'Немає доступних проєктів'}
+      </p>
+    )}
+  </div>
+</MainLayout>

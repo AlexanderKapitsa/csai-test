@@ -1,0 +1,277 @@
+---
+import MainLayout from './MainLayout.astro';
+import BasicPageHeader from '../components/Shared/BasicPageHeader.astro';
+import BasicMobilePageHeader from '../components/Shared/BasicMobilePageHeader.astro';
+import Subtitle from '../components/Subtitle.astro';
+import LinkIcon from '../components/LinkIcon';
+import TagsListNews from '../components/TagsListNews.astro';
+import { init } from '../utils/i18n/get-locale.js';
+
+const { t } = init(Astro.url);
+const { frontmatter } = Astro.props;
+
+const {
+  title,
+  projectNumber,
+  call,
+  newsLink,
+  newsTitle,
+  pi,
+  aims,
+  publications = [],
+} = frontmatter;
+
+const hasGeneralInfo = projectNumber || call || newsLink;
+
+const formatDoiUrl = (doi: string) => {
+  if (doi.startsWith('http')) return doi;
+  return `https://doi.org/` + doi.replace(/^doi:\s*/i, '');
+};
+
+let normalizedDepartment = frontmatter?.department;
+
+if (typeof normalizedDepartment === 'string' && normalizedDepartment.includes('.mdx')) {
+  const slug = normalizedDepartment.split('/').pop()?.replace(/\.mdx$/, '');
+  if (slug) {
+    normalizedDepartment = `departments.${slug}`;
+  }
+}
+
+const normalizedFrontmatter = {
+  ...frontmatter,
+  department: normalizedDepartment,
+};
+
+const teacherFiles = import.meta.glob('../pages/teachers/**/*.mdx', { eager: true }) as Record<string, any>;
+
+const socialLabels: Record<string, string> = {
+  orcid: 'ORCID',
+  googleScholar: 'Google Scholar',
+  researchGate: 'ResearchGate',
+  linkedIn: 'LinkedIn',
+  scopus: 'Scopus',
+  webOfScience: 'Web of Science',
+};
+
+let resolvedPi: {
+  name?: string;
+  degree?: string;
+  url?: string;
+  profiles: { name: string; url: string }[];
+} | null = null;
+
+if (pi) {
+  let matchedTeacher: any = null;
+  let teacherPageUrl: string | undefined = undefined;
+
+  if (typeof pi.teacher === 'string' && pi.teacher.trim() !== '') {
+    const relativeTeacherPath = pi.teacher.replace(/^src\//, '../');
+    matchedTeacher = teacherFiles[relativeTeacherPath];
+
+    if (matchedTeacher?.url) {
+      teacherPageUrl = matchedTeacher.url;
+    } else {
+      const cleanPath = pi.teacher
+        .replace(/^src\/pages/, '')
+        .replace(/\.mdx$/, '');
+      teacherPageUrl = cleanPath;
+    }
+  }
+
+  const teacherFm = matchedTeacher?.frontmatter || {};
+  const teacherProfiles: { name: string; url: string }[] = [];
+
+  if (teacherFm.socialLinks && typeof teacherFm.socialLinks === 'object') {
+    for (const [key, value] of Object.entries(teacherFm.socialLinks)) {
+      if (typeof value === 'string' && value.trim() !== '') {
+        teacherProfiles.push({
+          name: socialLabels[key] || key,
+          url: value.trim(),
+        });
+      }
+    }
+  }
+
+  const manualProfiles = Array.isArray(pi.profiles) ? pi.profiles : [];
+  const mergedProfiles = [...teacherProfiles, ...manualProfiles];
+
+  const finalName = pi.name?.trim() || teacherFm.name;
+  const finalDegree = pi.degree?.trim() || teacherFm.position;
+
+  if (finalName || mergedProfiles.length > 0) {
+    resolvedPi = {
+      name: finalName,
+      degree: finalDegree,
+      url: teacherPageUrl,
+      profiles: mergedProfiles,
+    };
+  }
+}
+---
+
+<MainLayout pageTitle={title}>
+  <div class="w-full pb-16" data-pagefind-body>
+    <BasicPageHeader title={title} />
+    <BasicMobilePageHeader title={title} />
+
+    <div class="mt-8 flex flex-col gap-10 text-primary-light dark:text-primary-dark">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {hasGeneralInfo && (
+          <div class="p-6 rounded-2xl border-2 border-secondary-400-dark/30 dark:border-primary-dark/30 bg-white/50 dark:bg-white/5 flex flex-col gap-4">
+            <h2 class="text-lg font-bold border-b border-secondary-400-dark/20 dark:border-primary-dark/20 pb-2 text-secondary-400-dark dark:text-primary-dark">
+              {t('projects.generalInfo')}
+            </h2>
+
+            <div class="flex flex-col gap-3 text-sm md:text-base">
+              {projectNumber && (
+                <div>
+                  <span class="block text-xs font-bold uppercase opacity-60">
+                    {t('projects.number')}
+                  </span>
+                  <span class="font-semibold">{projectNumber}</span>
+                </div>
+              )}
+              {call && (
+                <div>
+                  <span class="block text-xs font-bold uppercase opacity-60">
+                    {t('projects.call')}
+                  </span>
+                  <span class="opacity-90">{call}</span>
+                </div>
+              )}
+              {newsLink && (
+                <div>
+                  <span class="block text-xs font-bold uppercase opacity-60 mb-0.5">
+                    {t('projects.announcement')}
+                  </span>
+                  <a
+                    href={newsLink}
+                    class="text-secondary-400-dark dark:text-primary-dark font-semibold underline hover:opacity-80 transition-opacity inline-flex items-center gap-1.5"
+                  >
+                    <span>{newsTitle || t('projects.newsArticleLink')}</span>
+                    <LinkIcon client:load />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {resolvedPi && (
+          <div class="p-6 rounded-2xl border-2 border-secondary-400-dark/30 dark:border-primary-dark/30 bg-white/50 dark:bg-white/5 flex flex-col gap-4">
+            <h2 class="text-lg font-bold border-b border-secondary-400-dark/20 dark:border-primary-dark/20 pb-2 text-secondary-400-dark dark:text-primary-dark">
+              {t('projects.principalInvestigator')}
+            </h2>
+
+            <div class="flex flex-col gap-3">
+              {resolvedPi.name && (
+                <div>
+                  {resolvedPi.url ? (
+                    <a
+                      href={resolvedPi.url}
+                      class="text-base md:text-lg font-bold text-secondary-400-dark dark:text-primary-dark underline hover:opacity-80 transition-opacity inline-flex items-center gap-1.5"
+                    >
+                      <span>{resolvedPi.name}</span>
+                    </a>
+                  ) : (
+                    <h3 class="text-base md:text-lg font-bold">{resolvedPi.name}</h3>
+                  )}
+                  {resolvedPi.degree && (
+                    <p class="text-xs md:text-sm opacity-75 mt-0.5">{resolvedPi.degree}</p>
+                  )}
+                </div>
+              )}
+
+              {resolvedPi.profiles.length > 0 && (
+                <div class="pt-2">
+                  <span class="block text-xs font-bold uppercase opacity-60 mb-2">
+                    {t('projects.piProfiles')}:
+                  </span>
+                  <div class="flex flex-wrap gap-2">
+                    {resolvedPi.profiles.map((profile) => (
+                      <a
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-2.5 py-1 text-xs font-medium rounded-lg border border-secondary-400-dark/50 dark:border-primary-dark/50 hover:bg-secondary-400-dark hover:text-white dark:hover:bg-primary-dark dark:hover:text-background-dark transition-all inline-flex items-center gap-1"
+                      >
+                        <span>{profile.name}</span>
+                        <LinkIcon client:load />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {aims && (
+        <div class="flex flex-col gap-3">
+          <Subtitle text={t('projects.aimsAndScope')} />
+          <div class="p-6 rounded-2xl border-l-4 border-secondary-400-dark dark:border-primary-dark bg-secondary-400-dark/5 dark:bg-white/5">
+            <p class="text-base md:text-lg leading-relaxed">{aims}</p>
+          </div>
+        </div>
+      )}
+
+      <div class="space-y-0 mx-auto w-full hyphens-auto prose md:prose-lg lap:prose-xl xl:prose-xl dark:prose-invert max-w-none prose-p:max-w-none prose-ul:max-w-none prose-ol:max-w-none prose-headings:max-w-none prose-p:my-2.5 prose-headings:mt-5 prose-headings:mb-2 prose-figure:my-4 prose-img:rounded-md prose-img:border-2 prose-img:border-secondary-400-dark dark:prose-img:border-primary-dark">
+        <slot />
+      </div>
+
+      {publications && publications.length > 0 && (
+        <div class="flex flex-col gap-4">
+          <Subtitle text={t('projects.publicationsAndResults')} />
+          <div class="flex flex-col gap-3">
+            {publications.map((pub: { title: string; journal?: string; doi?: string; link?: string }, idx: number) => (
+              <div class="p-5 rounded-xl border border-secondary-400-dark/20 dark:border-primary-dark/20 bg-white/40 dark:bg-white/5 flex gap-4">
+                <span class="flex items-center justify-center size-7 rounded-full bg-secondary-400-dark/10 dark:bg-primary-dark/10 text-secondary-400-dark dark:text-primary-dark font-bold text-sm shrink-0">
+                  {idx + 1}
+                </span>
+                <div class="flex flex-col gap-1 w-full">
+                  <p class="font-semibold text-base md:text-lg">{pub.title}</p>
+                  {pub.journal && (
+                    <p class="text-xs md:text-sm italic opacity-75">{pub.journal}</p>
+                  )}
+                  {(pub.doi || pub.link) && (
+                    <div class="mt-2 flex flex-wrap items-center gap-3 text-xs pt-2 border-t border-secondary-400-dark/10 dark:border-primary-dark/10">
+                      {pub.doi && (
+                        <a
+                          href={formatDoiUrl(pub.doi)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-mono px-2 py-0.5 rounded bg-secondary-400-dark/10 dark:bg-primary-dark/10 text-secondary-400-dark dark:text-primary-dark font-medium hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>DOI: {pub.doi.replace(/^doi:\s*/i, '')}</span>
+                          <LinkIcon client:load />
+                        </a>
+                      )}
+                      {pub.link && !pub.doi && (
+                        <a
+                          href={pub.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="underline text-secondary-400-dark dark:text-primary-dark font-medium inline-flex items-center gap-1 hover:opacity-80"
+                        >
+                          <span>{t('projects.viewPublication')}</span>
+                          <LinkIcon client:load />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(normalizedFrontmatter.department || (frontmatter.tags && frontmatter.tags.length > 0)) && (
+        <div class="pt-6">
+          <TagsListNews frontmatter={normalizedFrontmatter} />
+        </div>
+      )}
+    </div>
+  </div>
+</MainLayout>

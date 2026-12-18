@@ -63,6 +63,18 @@ export function getHeaderRoutesConfig(
       sublist: getDepartmentRoutes(locale),
     },
     {
+      href: '#',
+      title: `${t('titles.science')}`,
+      linkInactive: 'event.preventDefault();',
+      className: 'small-dropdown',
+      sublist: [
+        {
+          href: `/projects/${locale}`,
+          title: `${t('titles.projects')}`,
+        },
+      ],
+    },
+    {
       href: `/news/${locale}/1`,
       title: `${t('news.news')}`,
     },

@@ -1,25 +1,18 @@
 ---
-import orderBy from 'lodash.orderby';
 import { Icon } from 'astro-icon/components';
 import '../../public/lib/swiper.min.css';
 import EventCard from './EventCard.astro';
 import Subtitle from './Subtitle.astro';
 import { init, getLocale } from '@utils/i18n/get-locale.js';
+import { sortNewsByDate } from '@utils/i18n/sortNews';
 
 const locale = getLocale(Astro.url);
 const { t } = init(Astro.url);
 
-let allNewsPages = await Astro.glob('../pages/news/*/*.mdx');
-let newsPages = allNewsPages.filter((f) => f.file.includes(`/${locale}/`));
-newsPages = newsPages.filter(
-  ({ frontmatter: { category } }) => category === 'projects'
-);
+const allProjectPages = await Astro.glob('../pages/projects/*/*.mdx');
+const projectPages = allProjectPages.filter((f) => f.file.includes(`/${locale}/`));
 
-const sortedProjects = orderBy(
-  newsPages,
-  [(e) => e.frontmatter.createdAt],
-  ['desc']
-);
+const sortedProjects = sortNewsByDate(projectPages);
 const latestProjects = sortedProjects.slice(0, 8);
 
 const eventCardThemes = [
@@ -34,11 +27,11 @@ const eventCardThemes = [
   <div class="swiper">
     <!-- Mobile version -->
     <div class="xl:hidden">
-      <Subtitle text=`${t("faculty.projects")}` />
+      <Subtitle text={`${t('faculty.projects')}`} />
     </div>
     <!-- Desktop version -->
     <div class="hidden xl:flex xl:justify-between xl:items-center">
-      <Subtitle text=`${t("faculty.projects")}` />
+      <Subtitle text={`${t('faculty.projects')}`} />
       <div class="flex gap-4 text-secondary-400-dark dark:text-primary-dark">
         {
           latestProjects.length > 4 && (
@@ -62,7 +55,6 @@ const eventCardThemes = [
         <ul class="swiper-wrapper">
           {latestProjects.map(({ frontmatter, url }, index) => {
             // Prevent first and last cards to be the same color
-
             const eventCardThemesIndex =
               index % 4 === 0 && latestProjects.length === index + 1
                 ? (index + 1) % 4
@@ -83,7 +75,7 @@ const eventCardThemes = [
         </ul>
       )
     }
-    {latestProjects.length === 0 && <p>Немає проєктів</p>}
+    {latestProjects.length === 0 && <p>{t('projects.noProjects')}</p>}
   </div>
 </section>
 
@@ -107,11 +99,6 @@ const eventCardThemes = [
         slidesPerView: 3,
         spaceBetween: '24px',
       },
-      1024: {
-        slidesPerView: 3,
-        spaceBetween: '40px',
-      },
-      
       1440: {
         slidesPerView: 4,
         spaceBetween: '36px',

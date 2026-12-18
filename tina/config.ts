@@ -2261,6 +2261,223 @@ export default defineConfig({
           }),
         },
       },
+      {
+        name: 'projects',
+        label: 'Проєкти',
+        path: 'src/pages/projects',
+        format: 'mdx',
+        match: { include: '**/*' },
+        fields: [
+          {
+            name: 'title',
+            label: 'Назва проєкту',
+            description:
+              'Обов’язкове поле. Далі йде блок «Загальні відомості» (номер, конкурс, кафедра, прев’ю тощо) — усі поля нижче опціональні.',
+            type: 'string',
+            required: true,
+            isTitle: true,
+          },
+          {
+            name: 'projectNumber',
+            label: 'Номер проєкту',
+            type: 'string',
+          },
+          {
+            name: 'call',
+            label: 'Конкурс (наприклад, Конкурсний відбір МОН України)',
+            type: 'string',
+          },
+          {
+            type: 'reference',
+            name: 'department',
+            label: 'Кафедра',
+            collections: ['departments'],
+            ui: {
+              optionComponent: (props: any) => props?.title,
+            },
+          },
+          {
+            name: 'src',
+            label: 'Головне зображення (прев’ю / картка)',
+            type: 'image',
+          },
+          {
+            name: 'alt',
+            label: 'Опис головного зображення (alt)',
+            type: 'string',
+          },
+          {
+            name: 'newsLink',
+            label: 'Посилання на новину (анонс)',
+            type: 'string',
+          },
+          {
+            name: 'newsTitle',
+            label: 'Текст посилання на новину',
+            type: 'string',
+          },
+          {
+            name: 'createdAt',
+            label: 'Дата публікації / початку проєкту',
+            type: 'datetime',
+            ui: {
+              dateFormat: 'YYYY-MM-DD',
+            },
+          },
+          {
+            name: 'updatedAt',
+            label: 'Дата оновлення',
+            type: 'datetime',
+            ui: {
+              component: () => null,
+            },
+          },
+          {
+            name: 'layout',
+            label: 'Layout',
+            type: 'string',
+            ui: {
+              component: () => null,
+            },
+          },
+          {
+            name: 'pi',
+            label: 'Науковий керівник',
+            description:
+              'Оберіть викладача зі списку — його ПІБ, посада, наукові профілі та посилання на сторінку підтягнуться автоматично. Поля нижче заповнюйте лише якщо викладача немає в базі або потрібно щось уточнити.',
+            type: 'object',
+            fields: [
+              {
+                type: 'reference',
+                name: 'teacher',
+                label: 'Викладач зі списку факультету',
+                collections: ['teachers'],
+                ui: {
+                  optionComponent: (props: any) => props?.name || props?.title,
+                },
+              },
+              {
+                name: 'name',
+                label: 'ПІБ керівника (якщо не обрано зі списку)',
+                type: 'string',
+              },
+              {
+                name: 'degree',
+                label: 'Науковий ступінь / посада (якщо не обрано зі списку)',
+                type: 'string',
+              },
+              {
+                name: 'profiles',
+                label: 'Додаткові профілі (Google Scholar, ORCID, Scopus тощо)',
+                type: 'object',
+                list: true,
+                ui: {
+                  itemProps: (item: any) => ({
+                    label: item?.name
+                      ? `Профіль: ${item.name}`
+                      : 'Профіль: Без назви',
+                  }),
+                },
+                fields: [
+                  {
+                    name: 'name',
+                    label: 'Назва мережі / платформи',
+                    type: 'string',
+                    required: true,
+                  },
+                  {
+                    name: 'url',
+                    label: 'Посилання (URL)',
+                    type: 'string',
+                    required: true,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            name: 'aims',
+            label: 'Мета і напрямки досліджень',
+            type: 'string',
+            ui: {
+              component: 'textarea',
+            },
+          },
+          {
+            name: 'body',
+            label: 'Детальний опис проєкту (текст із зображеннями)',
+            description:
+              'Уникайте подвійних порожніх рядків між абзацами, щоб зберегти коректні відступи на сторінці',
+            type: 'rich-text',
+            isBody: true,
+            templates: [
+              {
+                name: 'NewsPicture',
+                label: 'Зображення з підписом',
+                fields: [
+                  {
+                    name: 'src',
+                    label: 'Зображення',
+                    type: 'image',
+                    required: true,
+                  },
+                  {
+                    name: 'alt',
+                    label: 'Підпис / опис зображення',
+                    type: 'string',
+                    required: true,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            name: 'publications',
+            label: 'Публікації та результати досліджень',
+            type: 'object',
+            list: true,
+            ui: {
+              itemProps: (item: any) => ({
+                label: item?.title
+                  ? `Публікація: ${item.title}`
+                  : 'Публікація: Без назви',
+              }),
+            },
+            fields: [
+              {
+                name: 'title',
+                label: 'Назва публікації / результату',
+                type: 'string',
+                required: true,
+              },
+              {
+                name: 'journal',
+                label: 'Видання / Конференція / Деталі',
+                type: 'string',
+              },
+              {
+                name: 'doi',
+                label: 'DOI (наприклад, 10.3390/app16031601)',
+                type: 'string',
+              },
+              {
+                name: 'link',
+                label: 'Пряме посилання на публікацію',
+                type: 'string',
+              },
+            ],
+          },
+        ],
+
+        ui: {
+          beforeSubmit: async ({ values }: { values: any }) => ({
+            ...values,
+            layout: '../../../layouts/ProjectLayout.astro',
+            updatedAt: new Date().toISOString(),
+            createdAt: values.createdAt ?? new Date().toISOString(),
+          }),
+        },
+      },
     ],
   },
 });
